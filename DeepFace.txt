@@ -1,0 +1,18 @@
+角色模卡 · 可选的本地面部一致性复核
+
+安装基础技能后即可使用图像生成和人工复核流程。需要自动比对写实正脸时，可复制以下一段发给 Codex。
+
+请检查电脑上的 Python 环境，为 character-card 单独建立 ~/.local/share/character-card/face-env 虚拟环境，按下方版本安装依赖，下载并校验 SFace 权重，再用我提供的单人正脸运行 scripts/check_faces.py 做同图测试。保留已有可用环境，不改系统 Python。若设备不兼容，请告诉我并沿用目检。
+
+在 Intel Mac 上验证的依赖组合
+Python 3.9，deepface==0.0.93，tensorflow==2.15.1，opencv-python==4.10.0.84，retina-face==0.0.17，mtcnn==0.1.1，numpy==1.26.4。其他系统需按平台选择兼容的 Python 与依赖，Windows 虚拟环境解释器位于 Scripts/python.exe。
+下载依赖和权重需要联网。分享包不含 Python 环境和模型权重。
+权重来源为 OpenCV Zoo
+https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx
+保存到 ~/.deepface/weights/face_recognition_sface_2021dec.onnx
+SHA-256  0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79
+
+进入已安装的 character-card 目录后，在 macOS 终端使用下列命令，将图片路径替换成自己的单人正脸文件。
+~/.local/share/character-card/face-env/bin/python scripts/check_faces.py "基准正脸.png" "待检正脸.png"
+
+脚本在本地比对，不保存面部向量。距离越小表示特征越接近。光线、表情和角度会影响数值，提示差异时请查看原图。整张多人拼图请先按格分开。

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Castfolio · 角色模卡"
+  short_description: "从参考图或文字创建角色模卡，支持定稿换装与含四向、表情和手耳细节的完整人设档案"
+  default_prompt: "用 $character-card 根据这张角色参考图制作完整人设 PDF。"
